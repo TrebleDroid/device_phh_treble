@@ -7,6 +7,9 @@ allow init mnt_product_file:dir mounton;
 type mtk_hal_audio, domain;
 typeattribute mtk_hal_audio hal_broadcastradio_client;
 
+type mtk_hal_light, domain;
+typeattribute mtk_hal_light hal_light_server;
+
 type mtk_hal_power, domain;
 allow mtk_hal_power system_data_root_file:file create_file_perms;
 allow zygote ashmem_device:chr_file execute;
