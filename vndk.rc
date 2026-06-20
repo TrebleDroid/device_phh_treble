@@ -128,3 +128,14 @@ service watchdogd-gsi /system/bin/watchdogd 10 20
 on property:persist.sys.phh.adb_secure=1
     exec u:r:phhsu_daemon:s0 root -- /system/bin/resetprop_phh ro.adb.secure 1
     restart adbd
+
+# OnePlus/OPPO sm8750 (OP6190L1): the QTI wifidisplay HAL looks up
+# android.hardware.audio.core.IModule/default at boot, which lazy-starts the
+# QTI audio HAL before it has finished parsing ACDB config. the half-init'd
+# HAL null-derefs (SIGSEGV at 0x18 in libaudiocorehal.qti.so) and crash-loops,
+# blocking system_server's StartAudioService -> stuck at bootanimation.
+# stop wifidisplayhalservice the moment it starts on this device so the audio
+# HAL can init without the early binder call. wireless display (Miracast) is
+# lost on this device, which beats not booting.
+on property:init.svc.wifidisplayhalservice=running && property:ro.product.device=OP6190L1
+    stop wifidisplayhalservice
