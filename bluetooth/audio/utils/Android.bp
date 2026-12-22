@@ -19,12 +19,12 @@ cc_library_shared {
         "libhidlbase",
         "liblog",
         "libutils",
-        "libbluetooth_audio_session_aidl_system",
+        "libbluetooth_audio_session_aidl_system_td",
     ],
 }
 
 cc_library_shared {
-    name: "libbluetooth_audio_session_aidl_system",
+    name: "libbluetooth_audio_session_aidl_system_td",
     srcs: [
         "aidl_session/BluetoothAudioCodecs.cpp",
         "aidl_session/BluetoothAudioSession.cpp",

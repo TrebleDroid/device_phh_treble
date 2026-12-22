@@ -14,7 +14,7 @@ cc_library_shared {
         "latest_android_hardware_bluetooth_audio_ndk_shared",
     ],
     shared_libs: [
-        "libbluetooth_audio_session_aidl_system",
+        "libbluetooth_audio_session_aidl_system_td",
         "libaudioutils",
         "libbase",
         "libbinder_ndk",

@@ -33,7 +33,7 @@ cc_binary {
         "libhidlbase",
         "liblog",
         "libutils",
-        "libbluetooth_audio_session_aidl_system",
+        "libbluetooth_audio_session_aidl_system_td",
     ],
     required: [
         // Audio HAL impls
