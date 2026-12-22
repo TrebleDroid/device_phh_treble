@@ -25,7 +25,7 @@ cc_defaults {
         "android.hardware.audio.common-util",
     ],
     static_libs: [
-        "libaudiofoundation",
+        "libaudiofoundation_system",
     ],
     header_libs: [
         "android.hardware.audio.common.util@all-versions",
