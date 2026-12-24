@@ -5,6 +5,7 @@ service phh-ota-make /system/bin/phh-ota new-slot
 	oneshot
 
 service phh-ota-switch /system/bin/phh-ota switch-slot
+	user root
 	seclabel u:r:phhsu_daemon:s0
 	disabled
 	oneshot
